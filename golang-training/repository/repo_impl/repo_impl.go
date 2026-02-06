@@ -27,7 +27,7 @@ func NewUserRepo(sql *db.Sql) repository.UserRepo {
 func (u UserRepoImpl) SaveUser(context context.Context, user model.User) (model.User, error) {
 	statement := `
 		INSERT INTO users(user_id, email, password, role, full_name, created_at, update_at)
-		VALUES(:user_id, :email, :password, :role, :full_name, :created_at, :updated_at )
+		VALUES(:user_id, :email, :password, :role, :full_name, :created_at, :update_at )
 	`
 	user.CreatedAt = time.Now()
 	user.UpdatedAt = time.Now()
@@ -84,7 +84,7 @@ func (u UserRepoImpl) UpdateUser(context context.Context, user model.User) (mode
 		SET 
 			full_name  = (CASE WHEN LENGTH(:full_name) = 0 THEN full_name ELSE :full_name END),
 			email = (CASE WHEN LENGTH(:email) = 0 THEN email ELSE :email END),
-			update_at 	  = COALESCE (:update_at, update_at)
+			update_at = COALESCE(:update_at, update_at)
 		WHERE user_id    = :user_id
 	`
 	user.UpdatedAt = time.Now()
